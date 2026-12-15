@@ -40,11 +40,15 @@ return new class extends Migration
 
     private function isFormerSystemBaseline(string $code, object $element): bool
     {
-        if ($element->required_document_count === null || $element->evidence_notes === null) {
+        $values = get_object_vars($element);
+        $requiredCount = $values['required_document_count'] ?? null;
+        $evidenceNotes = $values['evidence_notes'] ?? null;
+
+        if ($requiredCount === null || $evidenceNotes === null) {
             return true;
         }
 
-        $notes = (string) $element->evidence_notes;
+        $notes = (string) $evidenceNotes;
 
         if (str_contains($notes, '[W]') || str_contains($notes, '[O]') || str_contains($notes, '[S]')) {
             return true;
@@ -53,7 +57,7 @@ return new class extends Migration
         // The former PMKP 4 EP 5 note used only a D marker, but incorrectly
         // counted four comparison purposes as four separate documents.
         return $code === 'PMKP 4 / EP 5'
-            && (int) $element->required_document_count === 4;
+            && (int) $requiredCount === 4;
     }
 
     public function down(): void

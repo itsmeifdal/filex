@@ -44,7 +44,20 @@
                                     <span class="block font-bold text-amber-700 dark:text-amber-300">{{ $counts['pending'] }} menunggu</span>
                                     <span class="block text-emerald-700 dark:text-emerald-300">{{ $counts['verified'] }} terverifikasi</span>
                                 </span>
-                                {{ ($this->getAction('downloadWorkingGroupArchive', false))(['workingGroupId' => $workingGroup->id]) }}
+                                <span class="flex shrink-0 items-center gap-2">
+                                    <span data-archive-status="{{ $workingGroup->id }}" class="text-xs text-gray-500 dark:text-gray-400" role="status" aria-live="polite"></span>
+                                    <x-filament::icon-button
+                                        tag="a"
+                                        href="{{ route('working-groups.archive.download', $workingGroup) }}"
+                                        :spa-mode="false"
+                                        icon="heroicon-o-arrow-down-tray"
+                                        color="success"
+                                        label="Unduh folder POKJA {{ $workingGroup->name }}"
+                                        data-archive-download="{{ $workingGroup->id }}"
+                                        data-archive-name="{{ $workingGroup->code }}.zip"
+                                        class="!bg-emerald-700 hover:!bg-emerald-800 !text-white [&>.fi-icon]:!text-white"
+                                    />
+                                </span>
                             </div>
 
                             @if ($workingGroupOpen)
@@ -108,4 +121,8 @@
             </x-filament::section>
         @endforeach
     </div>
+
+    @once
+        <script src="{{ asset('js/working-group-archive-download.js') }}" defer></script>
+    @endonce
 </x-filament-panels::page>

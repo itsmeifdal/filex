@@ -131,7 +131,7 @@ class WorkingGroupArchiveService
         try {
             $cachePath = $this->cachePath($workingGroup->id);
 
-            if (!Storage::disk('local')->put($cachePath, $stream)) {
+            if (! Storage::disk('local')->put($cachePath, $stream)) {
                 throw new RuntimeException('Arsip ZIP tidak dapat disimpan untuk unduhan berikutnya.');
             }
 

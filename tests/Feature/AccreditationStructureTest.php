@@ -7,6 +7,7 @@ use App\Models\AssessmentElement;
 use App\Models\Standard;
 use App\Models\User;
 use App\Models\WorkingGroup;
+use App\Services\GoogleDriveService;
 use Database\Seeders\AccreditationStructureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -18,11 +19,15 @@ class AccreditationStructureTest extends TestCase
     public function test_public_upload_page_is_available_without_an_account(): void
     {
         $this->seed(AccreditationStructureSeeder::class);
+        $this->mock(GoogleDriveService::class)
+            ->shouldReceive('syncDatabaseStructureFromDrive')
+            ->once()
+            ->andReturn(['root' => '', 'groups' => 0, 'working_groups' => 0, 'standards' => 0, 'assessment_elements' => 0]);
 
         $this->get('/')
             ->assertOk()
             ->assertSee('Pilih EP, lalu unggah dokumennya.')
-            ->assertSee('KPS')
+            ->assertSee('Pokja MANAJEMEN 01')
             ->assertSee('0/10')
             ->assertDontSee('Panel petugas');
     }
