@@ -35,13 +35,16 @@ class WorkingGroupArchiveDownloadTest extends TestCase
 
             $this->get('/admin/verifikasi-dokumen')
                 ->assertOk()
-                ->assertSee('working-group-archive-download.js')
+                ->assertSee('archiveChunkSize')
+                ->assertDontSee('working-group-archive-download.js')
                 ->assertSee('data-archive-download');
 
             $this->get($url)
                 ->assertOk()
                 ->assertSee('Unduh arsip PMKP')
-                ->assertSee('data-archive-download');
+                ->assertSee('data-archive-download')
+                ->assertSee('archiveChunkSize')
+                ->assertDontSee('working-group-archive-download.js');
 
             $this->get($url.'?manifest=1')
                 ->assertOk()

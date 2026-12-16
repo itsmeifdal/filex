@@ -123,6 +123,6 @@
     </div>
 
     @once
-        <script src="{{ asset('js/working-group-archive-download.js') }}" defer></script>
+        @include('partials.working-group-archive-script')
     @endonce
 </x-filament-panels::page>

@@ -20,6 +20,6 @@
         data-archive-name="{{ $fileName }}"
     >Mulai unduh</a>
     <p data-archive-status="{{ $workingGroup->id }}" role="status" aria-live="polite"></p>
-    <script src="{{ asset('js/working-group-archive-download.js') }}" defer></script>
+    @include('partials.working-group-archive-script')
 </body>
 </html>
